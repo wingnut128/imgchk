@@ -19,7 +19,6 @@ tokio = { version = "1", features = ["rt-multi-thread"] }
 oci-client = "0.18"
 ocirender = "0.3"
 indicatif = "0.18"
-filetime = "0.2"
 
 [dev-dependencies]
 # Pinned to whatever oci-client depends on internally, NOT to the latest
