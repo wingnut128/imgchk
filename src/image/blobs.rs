@@ -201,11 +201,19 @@ fn collect_cache_entries(cache_dir: &Path) -> Option<Vec<CacheEntry>> {
 }
 
 /// Bump a cache file's access time so LRU eviction sees it as recent.
-/// Sets the access time explicitly using filetime, which works reliably across
-/// different mount options (relatime, noatime, etc.). Best-effort: silently
-/// ignores I/O errors.
+/// Sets the access time explicitly (std `File::set_times`), which works
+/// reliably across different mount options (relatime, noatime, etc.).
+/// Best-effort: silently ignores I/O errors.
 fn touch(path: &Path) {
-    let _ = filetime::set_file_atime(path, filetime::FileTime::now());
+    let _ = set_atime(path, std::time::SystemTime::now());
+}
+
+/// Set only the access time of `path`, leaving mtime untouched.
+fn set_atime(path: &Path, atime: std::time::SystemTime) -> std::io::Result<()> {
+    std::fs::File::options()
+        .write(true)
+        .open(path)?
+        .set_times(std::fs::FileTimes::new().set_accessed(atime))
 }
 
 #[cfg(test)]
@@ -315,12 +323,10 @@ mod tests {
         std::fs::write(&file_path, b"test").unwrap();
 
         // Set atime to a time clearly in the past (1 hour ago).
-        let past = filetime::FileTime::from_system_time(
-            SystemTime::now()
-                .checked_sub(std::time::Duration::from_secs(3600))
-                .unwrap(),
-        );
-        filetime::set_file_atime(&file_path, past).unwrap();
+        let past = SystemTime::now()
+            .checked_sub(std::time::Duration::from_secs(3600))
+            .unwrap();
+        set_atime(&file_path, past).unwrap();
 
         // Record the past atime for comparison.
         let atime_before = std::fs::metadata(&file_path).unwrap().accessed().unwrap();
