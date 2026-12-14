@@ -12,7 +12,14 @@ all-features = true
 # Yanked crates fail the check rather than warn — a yanked transitive dep
 # (e.g. chacha20 0.10.1) should get bumped, not shipped.
 yanked = "deny"
-ignore = []
+ignore = [
+    # RUSTSEC-2026-0543 — chrono is unmaintained. Pulled in only by
+    # oci-client 0.18 (non-optional, part of its config API); imgchk never
+    # uses chrono directly and there is no fixed release. Upstream main
+    # replaced chrono with jiff (oras-project/rust-oci-client#330), due in
+    # oci-client 0.19. Remove this entry when bumping to oci-client 0.19.
+    "RUSTSEC-2026-0543",
+]
 
 [licenses]
 # Permissive licenses compatible with distributing an Apache-2.0 binary.
@@ -23,6 +30,7 @@ allow = [
     "0BSD",
     "Apache-2.0",
     "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
     "BSD-3-Clause",
     "BSL-1.0",
     "bzip2-1.0.6",
