@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.21](https://github.com/wingnut128/imgchk/compare/v0.4.20...v0.4.21) - 2026-12-16
+
+### Fixed
+
+- *(deps)* clear zstd advisories and drop deprecated filetime call ([#176](https://github.com/wingnut128/imgchk/pull/176))
+
+### Other
+
+- *(deps)* bump the github-actions group with 5 updates ([#180](https://github.com/wingnut128/imgchk/pull/180))
+- *(deps)* bump tokio ([#179](https://github.com/wingnut128/imgchk/pull/179))
+- *(deps)* bump the github-actions group across 1 directory with 7 updates ([#175](https://github.com/wingnut128/imgchk/pull/175))
+- *(deps)* bump the cargo-minor-and-patch group across 1 directory with 4 updates ([#178](https://github.com/wingnut128/imgchk/pull/178))
+
 ## [0.4.20](https://github.com/wingnut128/imgchk/compare/v0.4.19...v0.4.20) - 2026-10-21
 
 ### Other
